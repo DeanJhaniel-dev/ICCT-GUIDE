@@ -1,0 +1,400 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICCT Colleges Foundation School Guide</title>
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f4f7f9;
+        color: #333;
+        overflow-x: hidden;
+    }
+
+    /* ===== INTRO SPLASH SCREEN (ONLY ADDITION) ===== */
+    #intro {
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(135deg, #004aad, #0066cc);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        animation: fadeOutIntro 1s ease forwards;
+        animation-delay: 2.5s;
+    }
+
+    #intro-content {
+        text-align: center;
+        color: white;
+        animation: popIntro 1.2s ease;
+    }
+
+    #intro h1 {
+        font-size: 2.5em;
+        margin: 0;
+    }
+
+    #intro p {
+        margin-top: 10px;
+        font-size: 1.1em;
+        opacity: 0.9;
+    }
+
+    @keyframes popIntro {
+        0% { transform: scale(0.6); opacity: 0; }
+        60% { transform: scale(1.1); opacity: 1; }
+        100% { transform: scale(1); }
+    }
+
+    @keyframes fadeOutIntro {
+        to {
+            opacity: 0;
+            visibility: hidden;
+        }
+    }
+    /* ===== END INTRO ===== */
+
+    header {
+        background-color: #004aad;
+        color: white;
+        padding: 20px 0;
+        text-align: center;
+        animation: bounceIn 1s ease;
+    }
+    header h1 { margin:0; font-size:2em; }
+    header p { margin:5px 0 0 0; font-size:1.1em; }
+
+    .school-image {
+        display:block;
+        max-width:90%;
+        height:auto;
+        margin:20px auto;
+        border-radius:15px;
+        box-shadow:0 4px 12px rgba(0,0,0,0.2);
+        transition: transform 0.5s ease, box-shadow 0.5s ease;
+    }
+    .school-image:hover {
+        transform: scale(1.05) rotate(-1deg);
+        box-shadow:0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    nav {
+        background-color:#0066cc;
+        display:flex;
+        justify-content:center;
+        flex-wrap:wrap;
+    }
+    nav a {
+        color:white;
+        padding:15px 25px;
+        text-decoration:none;
+        font-weight:bold;
+        cursor:pointer;
+        transition: all 0.3s ease;
+    }
+    nav a:hover {
+        background-color:#005bb5;
+        transform:scale(1.1);
+    }
+
+    main {
+        max-width:1000px;
+        margin:30px auto;
+        padding:20px;
+        background-color:white;
+        border-radius:10px;
+        box-shadow:0 4px 8px rgba(0,0,0,0.1);
+        min-height:400px;
+        transition: all 0.5s ease;
+    }
+
+    h2 { color:#004aad; }
+
+    .collapsible {
+        background-color:#e6f0ff;
+        color:#004aad;
+        cursor:pointer;
+        padding:12px;
+        width:100%;
+        border:none;
+        text-align:left;
+        outline:none;
+        font-size:1em;
+        border-radius:5px;
+        margin-bottom:10px;
+        transition: background 0.3s, transform 0.2s;
+    }
+    .collapsible:hover {
+        background-color:#cce0ff;
+        transform:scale(1.02);
+    }
+    .active, .collapsible:active {
+        background-color:#b3d1ff;
+    }
+
+    .content {
+        padding:0 15px;
+        max-height:0;
+        overflow:hidden;
+        transition:max-height 0.5s ease, padding 0.5s ease;
+        background-color:#f9f9f9;
+        border-radius:0 0 5px 5px;
+        margin-bottom:10px;
+    }
+    .content p { margin:10px 0; }
+
+    footer {
+        text-align:center;
+        padding:20px 0;
+        background-color:#004aad;
+        color:white;
+        margin-top:40px;
+    }
+
+    @keyframes bounceIn {
+        0%{transform:scale(0.5);opacity:0;}
+        60%{transform:scale(1.2);opacity:1;}
+        80%{transform:scale(0.95);}
+        100%{transform:scale(1);}
+    }
+
+    /* ===== ADDITION: SECTION FADE ANIMATION ===== */
+    @keyframes sectionFade {
+        from { opacity:0; transform:translateY(15px); }
+        to { opacity:1; transform:translateY(0); }
+    }
+    /* ===== END ADDITION ===== */
+</style>
+</head>
+
+<body>
+
+<!-- INTRO (ADDED ONLY) -->
+<div id="intro">
+    <div id="intro-content">
+        <h1>ICCT Colleges Foundation</h1>
+        <p>Interactive School Guide 2026</p>
+    </div>
+</div>
+
+<header>
+    <h1>ICCT Colleges Foundation, Inc.</h1>
+    <p>School Guide 2026 – Cainta, Rizal</p>
+</header>
+
+<img src="01276833-6929-40ec-b483-eaed9f5e0b86.png"
+     alt="Cainta Main Campus"
+     class="school-image">
+
+<nav>
+    <a onclick="showSection('about')">About</a>
+    <a onclick="showSection('facilities')">Facilities</a>
+    <a onclick="showSection('labs')">Laboratories</a>
+    <a onclick="showSection('specialized')">Specialized Areas</a>
+    <a onclick="showSection('sports')">Physical Education</a>
+    <a onclick="showSection('update')">2026 Update</a>
+</nav>
+
+<main id="mainContent"></main>
+
+<footer>
+    &copy; 2026 ICCT Colleges Foundation, Inc. | School Guide
+</footer>
+
+<script>
+const sections = {
+"about": `
+<h2>About the School</h2>
+<p><strong>Address:</strong> ICCT Building, V.V. Soliven Avenue II, Brgy. San Isidro, Cainta, Rizal (located across from Sta. Lucia East Grand Mall)</p>
+<p>ICCT Colleges Foundation, Inc. is dedicated to providing high-quality education and training in technology, communication, and engineering disciplines. Our campus offers modern facilities and a supportive environment for students.</p>
+`,
+
+"facilities": `
+<h2>Facilities</h2>
+<button class="collapsible">General Facilities</button>
+<div class="content"><p>These are the foundational services and support areas for all students.</p></div>
+
+<button class="collapsible">Administrative Hub</button>
+<div class="content"><p>Includes the Registrar's Office (often Window 7), the Board Room, and the Visitor’s Lounge.</p></div>
+
+<button class="collapsible">Learning Resources</button>
+<div class="content"><p>A major Library and E-library services.</p></div>
+
+<button class="collapsible">Student Support</button>
+<div class="content"><p>A Family Clinic for medical needs and a Student Study Hall for individual or group work.</p></div>
+
+<button class="collapsible">Modernization (2026)</button>
+<div class="content"><p>For the 2025–2026 school year, all classrooms and laboratories are fully air-conditioned.</p></div>
+`,
+
+"labs": `
+<h2>Laboratories</h2>
+<button class="collapsible">Tech & IT</button>
+<div class="content"><p>Multiple Computer Laboratories and a dedicated Cisco Networking Center.</p></div>
+
+<button class="collapsible">Science</button>
+<div class="content"><p>Fully equipped Chemistry, Physics, and Microbiology Laboratories.</p></div>
+
+<button class="collapsible">Engineering & Media</button>
+<div class="content"><p>An Engineering Laboratory and a Masscom Broadcasting Laboratory.</p></div>
+
+<button class="collapsible">Specialized Labs</button>
+<div class="content"><p>A Criminology Laboratory and a Language/Speech Laboratory.</p></div>
+`,
+
+"specialized": `
+<h2>Specialized Areas</h2>
+<button class="collapsible">ICCT Theatre</button>
+<div class="content"><p>Main venue for major campus events such as SIP/OJT orientations in January 2026.</p></div>
+
+<button class="collapsible">Media Arts Center</button>
+<div class="content"><p>Facility for creative and digital arts students.</p></div>
+
+<button class="collapsible">Vocational Centers</button>
+<div class="content"><p>Main campus integrates technical training for various strands.</p></div>
+`,
+
+"sports": `
+<h2>Physical Education & Sports</h2>
+<button class="collapsible">Main Court</button>
+<div class="content"><p>Basketball court for varsity training and PE classes.</p></div>
+
+<button class="collapsible">Gymnasium</button>
+<div class="content"><p>Rooftop Gymnasium for indoor sports and gatherings.</p></div>
+
+<button class="collapsible">Student Amenities</button>
+<div class="content"><p>Student gym dressing rooms.</p></div>
+
+<button class="collapsible">Indoor Upgrades</button>
+<div class="content"><p>Indoor sports facilities and a fitness center.</p></div>
+`,
+
+"update": `
+<h2>2026 Update</h2>
+<p>All classrooms and laboratories are now fully air-conditioned for the 2025–2026 academic year.</p>
+`
+};
+
+function showSection(id) {
+    const main = document.getElementById("mainContent");
+    main.innerHTML = sections[id];
+
+    main.style.animation = "none";
+    main.offsetHeight;
+    main.style.animation = "sectionFade 0.6s ease";
+
+    const collapsibles = main.querySelectorAll(".collapsible");
+    collapsibles.forEach(btn => {
+        btn.addEventListener("click", () => {
+            btn.classList.toggle("active");
+            const content = btn.nextElementSibling;
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                content.style.padding = "0 15px";
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+                content.style.padding = "10px 15px";
+            }
+        });
+    });
+}
+
+showSection("about");
+</script>
+
+<!-- ================= ADDITION: GUIDED TOUR ================= -->
+
+<style>
+#tourOverlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    display:none;
+    z-index:10000;
+}
+#tourBox{
+    position:fixed;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    max-width:420px;
+    z-index:10001;
+}
+#tourBox button{
+    margin-top:10px;
+    padding:8px 14px;
+    background:#004aad;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-weight:bold;
+    cursor:pointer;
+}
+#startTourBtn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#004aad;
+    color:white;
+    padding:12px 16px;
+    border-radius:50px;
+    font-weight:bold;
+    cursor:pointer;
+    z-index:999;
+}
+</style>
+
+<div id="tourOverlay"></div>
+<div id="tourBox">
+    <div id="tourText"></div>
+    <button onclick="nextTour()">Next</button>
+    <button onclick="endTour()">Skip</button>
+</div>
+<div id="startTourBtn" onclick="startTour()">Start Tour</div>
+
+<script>
+let tourStep = 0;
+const tourMessages = [
+    "Welcome! This is an interactive school guide.",
+    "Use the navigation menu to change sections dynamically.",
+    "Click collapsible panels to reveal content.",
+    "This website uses JavaScript for interactivity.",
+    "Tour complete. Enjoy exploring!"
+];
+
+function startTour(){
+    tourStep = 0;
+    document.getElementById("tourOverlay").style.display="block";
+    document.getElementById("tourBox").style.display="block";
+    updateTour();
+}
+
+function nextTour(){
+    tourStep++;
+    if(tourStep >= tourMessages.length){
+        endTour();
+    } else {
+        updateTour();
+    }
+}
+
+function updateTour(){
+    document.getElementById("tourText").innerText = tourMessages[tourStep];
+}
+
+function endTour(){
+    document.getElementById("tourOverlay").style.display="none";
+    document.getElementById("tourBox").style.display="none";
+}
+</script>
+
+</body>
+</html>
